@@ -45,7 +45,7 @@ const Footer = ({topRef}) => {
                 {/* Contact links */}
                 <div className="flex flex-wrap gap-4 font-manrope">
                 <div className="text-midnight font-manrope opacity-85 hover:opacity-100">
-                    steneder@uoguelph.ca
+                    simontenedero@outlook.com
                 </div>
                 <Link to="https://www.linkedin.com/in/simontenedero/" target="_blank" rel="noopener noreferrer" className="text-midnight font-manrope underline opacity-85 hover:opacity-100">
                     LinkedIn

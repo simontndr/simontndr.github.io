@@ -105,11 +105,8 @@ const JourneyPage = () => {
         <h1 className="text-2xl md:text-3xl font-bold text-midnight font-syncopate uppercase mb-10">Overview</h1>
         <div className="text-midnight font-manrope text-left mb-[140px]">
           <p className="mb-6">
-            My experiences have shaped how I approach problems, collaborate with others, and understand how organizations operate.
-            Working across different environments, including government-funded research, corporate real estate, and financial services, has exposed me to diverse organizational cultures, workflows, and challenges.
-          </p>
-          <p className="mb-6">
-            Despite these different experiences, one common thread has emerged: data is the foundation of any successful organization. By combining my background in business, technology, and statistics, I've found success in using data to understand existing processes, identify opportunities for improvement, and support better-informed decisions.
+            Working across different industries has shaped how I approach problems, collaborate with others, and understand how organizations operate.
+            Throughout my experiences, one common thread has emerged: data is the foundation of any successful organization. By combining my background in business, technology, and statistics, I've found success in using data to understand existing processes, identify opportunities for improvement, and support better-informed decisions.
           </p>
           <p>
             Although my journey is just getting started, I'm already grateful for the mentors and colleagues who have guided me along thus far. I'm looking forward to taking on new challenges, building my skills, and finding new ways to make an impact.
