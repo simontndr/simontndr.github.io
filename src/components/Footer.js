@@ -1,74 +1,131 @@
+import { useState } from 'react';
 import logo from '../assets/logo.png';
 import simonSvg from '../assets/svgs/simon.svg';
 import BackUpSvg from '../assets/svgs/back-up.svg';
-import './styles/components.css'
-import './styles/footer.css'
+import './styles/components.css';
+import './styles/footer.css';
 import { Link, useLocation } from 'react-router-dom';
 
-const Footer = ({topRef}) => {
+const EMAIL = "simontenedero@outlook.com";
 
+const nav = [
+  { label: "About", to: "/#about" },
+  { label: "Projects", to: "/#projects" },
+  { label: "Journey", to: "/journey/#journeyTop" },
+];
+
+const socials = [
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/simontenedero/" },
+  { label: "GitHub", url: "https://github.com/simontndr" },
+];
+
+const Footer = ({ topRef }) => {
   const location = useLocation();
-
   const homeLink = location.pathname === '/' ? "#homeTop" : "/#homeTop";
+  const [copied, setCopied] = useState(false);
+
+  // Copies the email and shows "Copied" for ~2s
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard blocked (e.g. insecure context); fail silently */
+    }
+  };
 
   return (
     <footer
-    id="connect"
-    className="relative isolate overflow-hidden w-full bg-dawn px-8 pt-20 pb-5 flex flex-col items-center justify-between border-t border-midnight"
+      id="connect"
+      className="relative isolate overflow-hidden w-full bg-dawn px-6 sm:px-10 md:px-14 lg:px-16 pt-16 md:pt-20 pb-5 flex flex-col items-center border-t border-midnight"
     >
+      {/* grain texture background */}
+      <div aria-hidden="true" className="footer-bg">
+        <div className="footer-grain" />
+      </div>
 
-        <div aria-hidden="true" className="footer-bg">
-            <div className="footer-grain" />
+      {/* half / half split (stacks below md) */}
+      <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-[45fr_55fr] gap-14 md:gap-0 mb-16 md:mb-20">
+
+        {/* LEFT: logo, nav, socials */}
+        <div className="flex flex-col items-start space-y-8 md:pr-8 lg:pr-12">
+          <Link to={homeLink}>
+            <img src={logo} alt="logo" className="w-[150px] md:w-[200px]" />
+          </Link>
+
+          <nav className="flex flex-col items-start space-y-3">
+            {nav.map((n) => (
+              <Link
+                key={n.label}
+                to={n.to}
+                className="text-midnight uppercase font-syncopate font-bold text-lg lg:text-2xl hover:underline"
+              >
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* external links use <a>, not <Link> */}
+          <div className="flex flex-wrap gap-4 font-manrope">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-midnight underline opacity-85 hover:opacity-100"
+              >
+                {s.label}
+              </a>
+            ))}
+          </div>
         </div>
 
-        {/* navigation + svg logo */}
-        <div className="flex w-full flex-wrap mb-20 items-start space-y-8 justify-around">
+        {/* RIGHT: illustration + click-to-copy email */}
+        <div className="flex flex-col items-start space-y-6 md:pl-8 lg:pl-16">
+          <img
+            src={simonSvg}
+            loading="lazy"
+            decoding="async"
+            alt="Simon SVG"
+            className="w-[240px] md:w-[300px] lg:w-[400px]"
+          />
 
-            {/* Name and navigation - appears second on desktop */}
-            <div className="flex flex-col space-y-6">
+          {/* email + tagline grouped so they sit closer than the parent's spacing */}
+          <div className="space-y-1">
+            <button
+              type="button"
+              onClick={copyEmail}
+              aria-live="polite"
+              title="Click to copy"
+              className="group flex flex-wrap items-baseline gap-x-3 gap-y-1 text-left cursor-pointer"
+            >
+              <span className="font-manrope font-semibold text-midnight tracking-tight break-all text-xl lg:text-2xl xl:text-3xl group-hover:text-royal transition-colors">
+                {EMAIL}
+              </span>
 
-                {/* logo name */}
-                <Link to={homeLink}><img src={logo} alt="logo" className="w-[150px] md:w-[200px]"/></Link>
+              {/* hidden on mobile; min-w keeps "Copy" / "Copied" the same width so nothing shifts */}
+              <span className="hidden landscape:inline-block min-w-[4rem] font-syncopate uppercase text-[9px] font-bold tracking-widest text-midnight">
+                {copied ? "Copied" : "Copy"}
+              </span>
+            </button>
 
-                <nav className="flex flex-col items-start space-y-3">
-                <Link to="/#about" className="text-midnight uppercase font-syncopate font-bold text-lg lg:text-2xl hover:underline">
-                    About
-                </Link>
-                <Link to="/#projects" className="text-midnight uppercase font-syncopate font-bold text-lg lg:text-2xl hover:underline">
-                    Projects
-                </Link>
-                <Link to="/journey/#journeyTop" className="text-midnight uppercase font-syncopate font-bold text-lg lg:text-2xl hover:underline">
-                    Journey
-                </Link>
-                </nav>
-
-                {/* Contact links */}
-                <div className="flex flex-wrap gap-4 font-manrope">
-                <div className="text-midnight font-manrope opacity-85 hover:opacity-100">
-                    simontenedero@outlook.com
-                </div>
-                <Link to="https://www.linkedin.com/in/simontenedero/" target="_blank" rel="noopener noreferrer" className="text-midnight font-manrope underline opacity-85 hover:opacity-100">
-                    LinkedIn
-                </Link>
-                <Link to="https://github.com/simontndr" target="_blank" rel="noopener noreferrer" className="text-midnight font-manrope underline opacity-85 hover:opacity-100">
-                    GitHub
-                </Link>
-                </div>
-            </div>
-
-            <img src={simonSvg} loading="lazy" decoding="async" alt="Simon SVG" className="w-[300px] md:w-[400px] lg:w-[500px] "/> 
-            
+            {/* text-left overrides a global centered h2 */}
+            <h2 className="font-manrope text-midnight text-lg md:text-xl leading-tight text-left">
+              We should connect.
+            </h2>
+          </div>
         </div>
+      </div>
 
-        <Link to={topRef} className="mb-4">
-            <img src={BackUpSvg} alt="back up arrow" className="bobbing-image mb-10 w-[60px] md:w-[70px]"/>
-        </Link>
+      <Link to={topRef} className="mb-4">
+        <img src={BackUpSvg} alt="back up arrow" className="bobbing-image mb-10 w-[60px] md:w-[70px]" />
+      </Link>
 
-        {/* Bottom section - Copyright */}
-        <div className="text-center text-xs text-midnight font-manrope">
+      <div className="text-center text-xs text-midnight font-manrope">
         © 2025 simon tenedero (made with care.)
-        </div>
-
+      </div>
     </footer>
   );
 };
