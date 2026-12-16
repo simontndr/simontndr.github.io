@@ -1,29 +1,33 @@
-
 const leadership = [
   {
-    role: "01. HR Manager",
+    role: "HR Manager",
     organization: "Asian Business Leaders",
     url: "https://www.asianbusinessleaders.ca/",
+    years: "2026",
   },
   {
-    role: "02. Project Coordinator",
+    role: "Project Coordinator",
     organization: "Enactus Guelph",
     url: "https://www.enactusguelph.com/",
+    years: "2025 - 2026",
   },
   {
-    role: "03. Peer Helper",
+    role: "Peer Helper",
     organization: "Cultural Diversity Services",
     url: "https://www.uoguelph.ca/studentexperience/cultural-diversity",
+    years: "2024 - 2026",
   },
   {
-    role: "04. Co-President",
+    role: "Co-President",
     organization: "Filipino Student Association",
     url: "https://www.instagram.com/uogfsa/",
+    years: "2024 - 2025",
   },
   {
-    role: "05. Representative",
+    role: "Representative",
     organization: "PCDR Advisory Committee",
     url: "https://www.uoguelph.ca/experiential-learning/pcdr",
+    years: "2025 - 2026",
   },
 ];
 
@@ -39,9 +43,14 @@ const LeadershipList = () => {
               : ""
           }`}
         >
-          <span className="font-syncopate uppercase font-bold text-lg md:text-xl lg:text-2xl text-left">
-            {item.role}
-          </span>
+          <div className="flex flex-col text-left">
+            <span className="font-syncopate uppercase font-bold text-lg md:text-xl lg:text-2xl">
+              {item.role}
+            </span>
+            <span className="font-manrope text-sm font-medium text-midnight">
+              {item.years}
+            </span>
+          </div>
 
           <a
             href={item.url}
