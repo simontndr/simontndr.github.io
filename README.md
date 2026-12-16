@@ -1,70 +1,76 @@
-# Getting Started with Create React App
+# simontndr.github.io
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+My simple personal website, made with React and hosted on GitHub Pages.
 
-## Available Scripts
+**Live site:** https://simontndr.github.io
 
-In the project directory, you can run:
+## Tech stack
 
-### `npm start`
+- [React](https://react.dev/) (bootstrapped with Create React App)
+- [Tailwind CSS](https://tailwindcss.com/) with PostCSS
+- npm for package management
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Project structure
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
+.
+├── public/             # Static assets
+├── src/                # React components and app code
+├── index.html
+├── styles.css          # Global styles
+├── tailwind.config.js
+├── postcss.config.js
+└── package.json
+```
 
-### `npm test`
+## Getting started
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Prerequisites: [Node.js](https://nodejs.org/) and npm.
 
-### `npm run build`
+```bash
+# Clone the repo
+git clone https://github.com/simontndr/simontndr.github.io.git
+cd simontndr.github.io
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+# Install dependencies
+npm install
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# Start the dev server
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The app runs at [http://localhost:3000](http://localhost:3000) and reloads when you edit files.
 
-### `npm run eject`
+## Available scripts
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Command         | Description                                  |
+| --------------- | -------------------------------------------- |
+| `npm start`     | Run the app in development mode              |
+| `npm test`      | Run the test watcher                         |
+| `npm run build` | Create an optimized production build         |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Code formatting
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+This project uses [Prettier](https://prettier.io/) to keep code style consistent. To format every file in the repo, run:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npx prettier --write .
+```
 
-## Learn More
+To format only specific files or folders, pass them instead of `.`, for example `npx prettier --write src/`.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Git hooks with Husky
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+[Husky](https://typicode.github.io/husky/) manages Git hooks for this repo, so checks run automatically before commits go through. Hooks are installed when you run `npm install`, so there's no extra setup after cloning.
 
-### Code Splitting
+The hook runs Prettier on your changes before each commit, which keeps unformatted code out of the repo. If a commit is rejected, run `npx prettier --write .`, stage the changes, and commit again.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+To see or change what runs, look in the `.husky/` folder at the repo root.
 
-### Analyzing the Bundle Size
+## Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+The site is served through GitHub Pages at the URL above.
 
-### Making a Progressive Web App
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Personal project. All rights reserved unless a license file says otherwise.
