@@ -17,6 +17,7 @@ const nav = [
 const socials = [
   { label: "LinkedIn", url: "https://www.linkedin.com/in/simontenedero/" },
   { label: "GitHub", url: "https://github.com/simontndr" },
+  { label: "Strava", url: "https://www.strava.com/athletes/166708648" },
 ];
 
 const Footer = ({ topRef }) => {
