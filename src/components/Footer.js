@@ -38,7 +38,7 @@ const Footer = ({ topRef }) => {
 
   return (
     <footer
-      id="connect"
+      id="footer"
       className="relative isolate flex w-full flex-col items-center overflow-hidden border-t border-midnight bg-dawn px-6 pb-5 pt-16 sm:px-10 md:px-14 md:pt-20 lg:px-16"
     >
       {/* grain texture background */}
@@ -112,7 +112,10 @@ const Footer = ({ topRef }) => {
             </button>
 
             {/* text-left overrides a global centered h2 */}
-            <h2 className="text-left font-manrope text-lg leading-tight text-midnight md:text-xl">
+            <h2
+              id="connect"
+              className="text-left font-manrope text-lg leading-tight text-midnight md:text-xl"
+            >
               We should connect.
             </h2>
           </div>
