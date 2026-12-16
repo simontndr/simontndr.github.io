@@ -1,19 +1,18 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import React, { useState, useEffect, useCallback } from "react";
+import { Routes, Route } from "react-router-dom";
 
-import HomePage from './pages/HomePage';
-import JourneyPage from './pages/JourneyPage';
-import NotFoundPage from './pages/NotFoundPage';
+import HomePage from "./pages/HomePage";
+import JourneyPage from "./pages/JourneyPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
-import ResearchAssistantPage from './pages/articles/ResearchAssistantPage';
-import WebDeveloperPage from './pages/articles/WebDeveloperPage';
-import LeaseAnalystPage from './pages/articles/LeaseAnalystPage';
+import ResearchAssistantPage from "./pages/articles/ResearchAssistantPage";
+import WebDeveloperPage from "./pages/articles/WebDeveloperPage";
+import LeaseAnalystPage from "./pages/articles/LeaseAnalystPage";
 
-import ScrollToHashElement from './components/ScrollToHashElement';
-import Preloader from './components/Preloader';
+import ScrollToHashElement from "./components/ScrollToHashElement";
+import Preloader from "./components/Preloader";
 
-
-import './App.css';
+import "./App.css";
 
 const MINIMUM_DURATION = 2000;
 
@@ -30,14 +29,14 @@ function App() {
       timeoutId = setTimeout(() => setReady(true), remaining);
     };
 
-    if (document.readyState === 'complete') {
+    if (document.readyState === "complete") {
       handleLoad();
     } else {
-      window.addEventListener('load', handleLoad);
+      window.addEventListener("load", handleLoad);
     }
 
     return () => {
-      window.removeEventListener('load', handleLoad);
+      window.removeEventListener("load", handleLoad);
       clearTimeout(timeoutId);
     };
   }, []);
@@ -46,10 +45,7 @@ function App() {
 
   return (
     <div className="App min-h-screen bg-gradient-to-b from-moon to-asian-pear">
-
-      {showPreloader && (
-        <Preloader ready={ready} onComplete={handlePreloaderComplete} />
-      )}
+      {showPreloader && <Preloader ready={ready} onComplete={handlePreloaderComplete} />}
 
       <ScrollToHashElement />
 
@@ -63,7 +59,6 @@ function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
-
     </div>
   );
 }

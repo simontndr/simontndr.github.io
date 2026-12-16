@@ -7,13 +7,13 @@
 .moving-border {
   background: conic-gradient(
     from var(--gradient-angle),
-    #081F5C,
-    #334EAC,
-    #7096D1,
-    #FFF,
-    #7096D1,
-    #334EAC,
-    #081F5C
+    #081f5c,
+    #334eac,
+    #7096d1,
+    #fff,
+    #7096d1,
+    #334eac,
+    #081f5c
   );
   animation: rotation 5s linear infinite;
 }

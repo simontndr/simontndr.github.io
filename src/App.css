@@ -38,6 +38,6 @@
 }
 
 /*make jumping smooth when using id selector anchor*/
-html{
+html {
   scroll-behavior: smooth;
 }

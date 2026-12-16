@@ -40,11 +40,7 @@ const Prose = ({ children }) => {
   return (
     <div className="space-y-4 leading-relaxed text-midnight">
       {items.map((item, i) =>
-        typeof item === "string" ? (
-          <p key={i}>{item}</p>
-        ) : (
-          <div key={i}>{item}</div>
-        ),
+        typeof item === "string" ? <p key={i}>{item}</p> : <div key={i}>{item}</div>,
       )}
     </div>
   );
@@ -52,15 +48,10 @@ const Prose = ({ children }) => {
 
 const SectionHeading = ({ id, tagline, children }) => (
   <div className="mb-5">
-    <h2
-      id={id}
-      className="font-syncopate text-xl font-bold uppercase text-midnight"
-    >
+    <h2 id={id} className="font-syncopate text-xl font-bold uppercase text-midnight">
       {children}
     </h2>
-    {tagline && (
-      <p className="mt-2 text-base italic text-midnight md:text-lg">{tagline}</p>
-    )}
+    {tagline && <p className="mt-2 text-base italic text-midnight md:text-lg">{tagline}</p>}
   </div>
 );
 
@@ -81,11 +72,7 @@ const ExternalArrow = ({ className = "" }) => (
 
 const CompanyLogoLink = ({ logo, companyName, companyUrl }) => {
   const image = (
-    <img
-      src={logo}
-      alt={`${companyName} logo`}
-      className="h-24 w-24 rounded-2xl object-cover"
-    />
+    <img src={logo} alt={`${companyName} logo`} className="h-24 w-24 rounded-2xl object-cover" />
   );
 
   // No URL -> plain logo, no link affordance
@@ -97,7 +84,7 @@ const CompanyLogoLink = ({ logo, companyName, companyUrl }) => {
       target="_blank"
       rel="noreferrer"
       aria-label={`Visit ${companyName} website (opens in new tab)`}
-      className="shadow-md group relative rounded-2xl transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-midnight"
+      className="group relative rounded-2xl shadow-md transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-midnight"
     >
       {image}
 
@@ -153,13 +140,7 @@ const Report = ({
   const header = (
     <header>
       <div className="flex flex-col items-center text-center">
-        {logo && (
-          <CompanyLogoLink
-            logo={logo}
-            companyName={companyName}
-            companyUrl={companyUrl}
-          />
-        )}
+        {logo && <CompanyLogoLink logo={logo} companyName={companyName} companyUrl={companyUrl} />}
 
         <h1 className="mt-10 font-syncopate text-2xl font-bold uppercase text-midnight md:text-3xl">
           {title}
@@ -192,20 +173,18 @@ const Report = ({
               >
                 {isFirst && header}
 
-                {group.items.map(
-                  ({ id, title: sectionTitle, tagline, content, tools }) => (
-                    <section key={id ?? sectionTitle}>
-                      <SectionHeading id={id} tagline={tagline}>
-                        {sectionTitle}
-                      </SectionHeading>
+                {group.items.map(({ id, title: sectionTitle, tagline, content, tools }) => (
+                  <section key={id ?? sectionTitle}>
+                    <SectionHeading id={id} tagline={tagline}>
+                      {sectionTitle}
+                    </SectionHeading>
 
-                      {tools && tools.length > 0 && (
-                        <p className="text-midnight">{tools.join(" · ")}</p>
-                      )}
-                      <Prose>{content}</Prose>
-                    </section>
-                  ),
-                )}
+                    {tools && tools.length > 0 && (
+                      <p className="text-midnight">{tools.join(" · ")}</p>
+                    )}
+                    <Prose>{content}</Prose>
+                  </section>
+                ))}
               </div>
 
               {/* Footer banner belongs to the last group's band */}

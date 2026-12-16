@@ -21,25 +21,23 @@ const Preloader = ({ ready, onComplete }) => {
   }, [ready, onComplete]);
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-moon flex flex-col items-center justify-center">
-      <h1 className="font-syncopate text-2xl md:text-4xl text-midnight font-bold">
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-moon">
+      <h1 className="font-syncopate text-2xl font-bold text-midnight md:text-4xl">
         SIMON TENEDERO
       </h1>
 
-      <p className="font-manrope text-sm text-midnight mt-6">
+      <p className="mt-6 font-manrope text-sm text-midnight">
         Just a moment, getting things ready...
       </p>
 
-      <div className="w-48 h-[2px] bg-gray-500/40 mt-8 overflow-hidden">
+      <div className="bg-gray-500/40 mt-8 h-[2px] w-48 overflow-hidden">
         <div
           className="h-full bg-midnight transition-all duration-300"
           style={{ width: `${progress}%` }}
         />
       </div>
 
-      <p className="font-manrope text-xs text-midnight/60 mt-3">
-        {Math.floor(progress)}%
-      </p>
+      <p className="mt-3 font-manrope text-xs text-midnight/60">{Math.floor(progress)}%</p>
     </div>
   );
 };

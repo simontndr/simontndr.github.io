@@ -33,33 +33,29 @@ const leadership = [
 
 const LeadershipList = () => {
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 md:px-8 lg:px-12 text-midnight font-manrope">
+    <div className="mx-auto w-full max-w-5xl px-4 font-manrope text-midnight md:px-8 lg:px-12">
       {leadership.map((item, index) => (
         <div
           key={item.organization}
-          className={`group flex flex-col md:flex-row md:items-center md:justify-between gap-x-4 gap-y-2 md:gap-10 py-5 md:py-7 ${
-            index !== leadership.length - 1
-              ? "border-b border-midnight/15"
-              : ""
+          className={`group flex flex-col gap-x-4 gap-y-2 py-5 md:flex-row md:items-center md:justify-between md:gap-10 md:py-7 ${
+            index !== leadership.length - 1 ? "border-b border-midnight/15" : ""
           }`}
         >
           <div className="flex flex-col text-left">
-            <span className="font-syncopate uppercase font-bold text-lg md:text-xl lg:text-2xl">
+            <span className="font-syncopate text-lg font-bold uppercase md:text-xl lg:text-2xl">
               {item.role}
             </span>
-            <span className="font-manrope text-sm font-medium text-midnight">
-              {item.years}
-            </span>
+            <span className="font-manrope text-sm font-medium text-midnight">{item.years}</span>
           </div>
 
           <a
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 font-semibold text-base lg:text-lg hover:text-royal"
+            className="flex items-center gap-2 text-base font-semibold hover:text-royal lg:text-lg"
           >
             {item.organization}
-            <span className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">
+            <span className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
               &#8599;&#xFE0E;
             </span>
           </a>

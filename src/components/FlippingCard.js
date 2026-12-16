@@ -58,7 +58,7 @@ const KEYFRAMES = `
 const usePrefersReducedMotion = () => {
   const query = "(prefers-reduced-motion: reduce)";
   const [reduced, setReduced] = useState(
-    () => typeof window !== "undefined" && !!window.matchMedia?.(query).matches
+    () => typeof window !== "undefined" && !!window.matchMedia?.(query).matches,
   );
   useEffect(() => {
     const mq = window.matchMedia?.(query);
@@ -145,7 +145,7 @@ const Glare = ({ tilt, mirror = false }) => (
       backgroundImage: to(
         [tilt.gx, tilt.gy],
         (x, y) =>
-          `radial-gradient(circle at ${mirror ? 100 - x : x}% ${y}%, rgba(255,255,255,0.95), rgba(255,255,255,0) 60%)`
+          `radial-gradient(circle at ${mirror ? 100 - x : x}% ${y}%, rgba(255,255,255,0.95), rgba(255,255,255,0) 60%)`,
       ),
     }}
   />
@@ -240,9 +240,7 @@ const FlippingCard = () => {
   const onPointerUp = (e) => {
     if (reduced) return;
     tiltApi.start(
-      e.pointerType === "mouse"
-        ? { scale: HOVER.scale, lift: HOVER.lift }
-        : { scale: 1, lift: 0 }
+      e.pointerType === "mouse" ? { scale: HOVER.scale, lift: HOVER.lift } : { scale: 1, lift: 0 },
     );
   };
 
@@ -256,14 +254,14 @@ const FlippingCard = () => {
   const label = flipped ? "Flip back" : hasFlipped ? "Flip" : "Click to flip";
 
   return (
-    <div className="relative w-[340px] h-[460px]">
+    <div className="relative h-[460px] w-[340px]">
       <style>{KEYFRAMES}</style>
 
       {/* Sonny */}
       <Buddy
         src={sonny}
         alt="sonny"
-        className="w-[125px] top-5 absolute"
+        className="absolute top-5 w-[125px]"
         driftX={16}
         driftY={18}
         xDur={5200}
@@ -279,7 +277,7 @@ const FlippingCard = () => {
       <Buddy
         src={calico}
         alt="calico"
-        className="w-[125px] absolute bottom-5 right-0 z-10"
+        className="absolute bottom-5 right-0 z-10 w-[125px]"
         driftX={12}
         driftY={10}
         xDur={6100}
@@ -295,7 +293,7 @@ const FlippingCard = () => {
       <Buddy
         src={marble}
         alt="marble"
-        className="w-[80px] absolute bottom-1 right-20 z-20"
+        className="absolute bottom-1 right-20 z-20 w-[80px]"
         driftX={24}
         driftY={14}
         xDur={3900}
@@ -322,7 +320,7 @@ const FlippingCard = () => {
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerLeave}
-        className="absolute top-[90px] left-[80px] w-[220px] h-[310px] cursor-pointer select-none rounded-md outline-none focus-visible:ring-4 focus-visible:ring-white/80"
+        className="focus-visible:ring-white/80 absolute left-[80px] top-[90px] h-[310px] w-[220px] cursor-pointer select-none rounded-md outline-none focus-visible:ring-4"
       >
         {/* Ground shadow: lift is a spring, idle breathing is CSS */}
         <a.div
@@ -333,7 +331,7 @@ const FlippingCard = () => {
           }}
         >
           <div
-            className="fc-anim h-full w-full rounded-[50%] bg-black blur-md"
+            className="fc-anim bg-black h-full w-full rounded-[50%] blur-md"
             style={{ animation: `fc-shadow 2200ms ${EASE_SINE} infinite alternate` }}
           />
         </a.div>
@@ -346,7 +344,7 @@ const FlippingCard = () => {
             transform: to(
               [wiggle.w, tilt.rx, tilt.ry, tilt.rz, tilt.scale, tilt.lift, flipScale, flipLift],
               (w, rx, ry, rz, s, lift, fs, fl) =>
-                `translateY(${lift + fl}px) rotate(${rz}deg) perspective(900px) rotateX(${rx}deg) rotateY(${ry + w}deg) scale(${s * fs})`
+                `translateY(${lift + fl}px) rotate(${rz}deg) perspective(900px) rotateX(${rx}deg) rotateY(${ry + w}deg) scale(${s * fs})`,
             ),
           }}
         >
@@ -361,14 +359,14 @@ const FlippingCard = () => {
               style={{ opacity: ringVisible.o }}
             >
               <div
-                className="fc-anim absolute inset-0 rounded-md border-2 border-white"
+                className="fc-anim border-white absolute inset-0 rounded-md border-2"
                 style={{ animation: "fc-ring 1800ms cubic-bezier(0.215, 0.61, 0.355, 1) infinite" }}
               />
             </a.div>
 
             {/* Front */}
             <a.div
-              className="absolute inset-0 rounded-md overflow-hidden shadow-lg"
+              className="absolute inset-0 overflow-hidden rounded-md shadow-lg"
               style={{
                 transform: rot.to((r) => `perspective(1000px) rotateY(${r}deg)`),
                 backfaceVisibility: "hidden",
@@ -380,14 +378,14 @@ const FlippingCard = () => {
                 src={BACard}
                 alt="Card Front"
                 draggable={false}
-                className="w-full h-full object-cover"
+                className="h-full w-full object-cover"
               />
               <Glare tilt={tilt} />
             </a.div>
 
             {/* Back */}
             <a.div
-              className="absolute inset-0 border-b-2 border-midnight p-2 rounded-md overflow-hidden bg-gradient-to-br from-china to-royal shadow-lg"
+              className="absolute inset-0 overflow-hidden rounded-md border-b-2 border-midnight bg-gradient-to-br from-china to-royal p-2 shadow-lg"
               style={{
                 transform: rot.to((r) => `perspective(1000px) rotateY(${r + 180}deg)`),
                 backfaceVisibility: "hidden",
@@ -399,7 +397,7 @@ const FlippingCard = () => {
                 src={simonSvg}
                 alt="Card Back"
                 draggable={false}
-                className="w-full h-full object-contain"
+                className="h-full w-full object-contain"
               />
               <Glare tilt={tilt} mirror />
             </a.div>
@@ -407,7 +405,7 @@ const FlippingCard = () => {
             {/* Hint pill (doesn't flip with the card) */}
             <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
               <a.div
-                className="fc-anim flex items-center gap-1.5 whitespace-nowrap rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm"
+                className="fc-anim bg-black/60 text-white flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium backdrop-blur-sm"
                 style={{
                   opacity: hint.o,
                   animation: `fc-pill 1800ms ease-in-out infinite`,

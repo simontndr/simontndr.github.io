@@ -33,19 +33,19 @@
 }
 
 .bobbing-image {
-    animation: bobUpDown 2s ease-in-out infinite;
+  animation: bobUpDown 2s ease-in-out infinite;
 }
 
-@keyframes bobUpDown{
-    0% {
-        transform: translateY(0);
-    }
-    
-    50% {
-        transform: translateY(-20px);
-    }
-    
-    100% {
-        transform: translateY(0);
-    }
+@keyframes bobUpDown {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
 }

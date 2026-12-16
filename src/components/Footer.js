@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import logo from '../assets/logo.png';
-import simonSvg from '../assets/svgs/simon.svg';
-import BackUpSvg from '../assets/svgs/back-up.svg';
-import './styles/components.css';
-import './styles/footer.css';
-import { Link, useLocation } from 'react-router-dom';
+import { useState } from "react";
+import logo from "../assets/logo.png";
+import simonSvg from "../assets/svgs/simon.svg";
+import BackUpSvg from "../assets/svgs/back-up.svg";
+import "./styles/components.css";
+import "./styles/footer.css";
+import { Link, useLocation } from "react-router-dom";
 
 const EMAIL = "simontenedero@outlook.com";
 
@@ -22,7 +22,7 @@ const socials = [
 
 const Footer = ({ topRef }) => {
   const location = useLocation();
-  const homeLink = location.pathname === '/' ? "#homeTop" : "/#homeTop";
+  const homeLink = location.pathname === "/" ? "#homeTop" : "/#homeTop";
   const [copied, setCopied] = useState(false);
 
   // Copies the email and shows "Copied" for ~2s
@@ -39,7 +39,7 @@ const Footer = ({ topRef }) => {
   return (
     <footer
       id="connect"
-      className="relative isolate overflow-hidden w-full bg-dawn px-6 sm:px-10 md:px-14 lg:px-16 pt-16 md:pt-20 pb-5 flex flex-col items-center border-t border-midnight"
+      className="relative isolate flex w-full flex-col items-center overflow-hidden border-t border-midnight bg-dawn px-6 pb-5 pt-16 sm:px-10 md:px-14 md:pt-20 lg:px-16"
     >
       {/* grain texture background */}
       <div aria-hidden="true" className="footer-bg">
@@ -47,8 +47,7 @@ const Footer = ({ topRef }) => {
       </div>
 
       {/* half / half split (stacks below md) */}
-      <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-[45fr_55fr] gap-14 md:gap-0 mb-16 md:mb-20">
-
+      <div className="mb-16 grid w-full max-w-6xl grid-cols-1 gap-14 md:mb-20 md:grid-cols-[45fr_55fr] md:gap-0">
         {/* LEFT: logo, nav, socials */}
         <div className="flex flex-col items-start space-y-8 md:pr-8 lg:pr-12">
           <Link to={homeLink}>
@@ -60,7 +59,7 @@ const Footer = ({ topRef }) => {
               <Link
                 key={n.label}
                 to={n.to}
-                className="text-midnight uppercase font-syncopate font-bold text-lg lg:text-2xl hover:underline"
+                className="font-syncopate text-lg font-bold uppercase text-midnight hover:underline lg:text-2xl"
               >
                 {n.label}
               </Link>
@@ -100,20 +99,20 @@ const Footer = ({ topRef }) => {
               onClick={copyEmail}
               aria-live="polite"
               title="Click to copy"
-              className="group flex flex-wrap items-baseline gap-x-3 gap-y-1 text-left cursor-pointer"
+              className="group flex cursor-pointer flex-wrap items-baseline gap-x-3 gap-y-1 text-left"
             >
-              <span className="font-manrope font-semibold text-midnight tracking-tight break-all text-xl lg:text-2xl xl:text-3xl group-hover:text-royal transition-colors">
+              <span className="break-all font-manrope text-xl font-semibold tracking-tight text-midnight transition-colors group-hover:text-royal lg:text-2xl xl:text-3xl">
                 {EMAIL}
               </span>
 
               {/* hidden on mobile; min-w keeps "Copy" / "Copied" the same width so nothing shifts */}
-              <span className="hidden landscape:inline-block min-w-[4rem] font-syncopate uppercase text-[9px] font-bold tracking-widest text-midnight">
+              <span className="hidden min-w-[4rem] font-syncopate text-[9px] font-bold uppercase tracking-widest text-midnight landscape:inline-block">
                 {copied ? "Copied" : "Copy"}
               </span>
             </button>
 
             {/* text-left overrides a global centered h2 */}
-            <h2 className="font-manrope text-midnight text-lg md:text-xl leading-tight text-left">
+            <h2 className="text-left font-manrope text-lg leading-tight text-midnight md:text-xl">
               We should connect.
             </h2>
           </div>
@@ -121,10 +120,14 @@ const Footer = ({ topRef }) => {
       </div>
 
       <Link to={topRef} className="mb-4">
-        <img src={BackUpSvg} alt="back up arrow" className="bobbing-image mb-10 w-[60px] md:w-[70px]" />
+        <img
+          src={BackUpSvg}
+          alt="back up arrow"
+          className="bobbing-image mb-10 w-[60px] md:w-[70px]"
+        />
       </Link>
 
-      <div className="text-center text-xs text-midnight font-manrope">
+      <div className="text-center font-manrope text-xs text-midnight">
         © 2025 simon tenedero (made with care.)
       </div>
     </footer>

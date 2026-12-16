@@ -1,5 +1,5 @@
 import Report from "../../components/Report";
-import kennaLogo from "../../assets/company-logos/kenna_logo.jpeg"
+import kennaLogo from "../../assets/company-logos/kenna_logo.jpeg";
 
 const WebDeveloperPage = () => (
   <Report
@@ -10,18 +10,18 @@ const WebDeveloperPage = () => (
     topId="webDevTop"
     intro={
       <>
-        From September to December 2025, I worked as a Web Application Developer
-        at Kenna, contributing to enterprise applications supporting
-        {" "}<a
+        From September to December 2025, I worked as a Web Application Developer at Kenna,
+        contributing to enterprise applications supporting{" "}
+        <a
           href="https://agriculture.basf.com/ca/en"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline underline-offset-4 hover:text-royal transition-colors"
+          className="underline underline-offset-4 transition-colors hover:text-royal"
         >
           BASF Agricultural Solutions
-        </a>{" "}. 
-        My work involved translating business requirements into application features, modernizing existing
-        systems, and supporting data-driven reporting workflows.
+        </a>{" "}
+        . My work involved translating business requirements into application features, modernizing
+        existing systems, and supporting data-driven reporting workflows.
       </>
     }
 
@@ -42,7 +42,7 @@ const WebDeveloperPage = () => (
         title: "A glimpse into my role",
         content: [
           "As a Web Application Developer, I contributed to the development and maintenance of enterprise applications supporting BASF Agricultural Solutions. I worked on features for territory-based product allocation and inventory management, automated sales reporting, and the modernization of legacy application modules. These responsibilities required understanding existing workflows and translating requirements communicated by account managers into functional application updates.",
-          "I also supported data-related workflows, including importing and validating agricultural market records in SQL Server. Throughout the term, I worked within structured development and quality assurance processes, using project management and version control tools to track tasks, participate in code reviews, and coordinate releases. This provided valuable exposure to how technical teams collaborate to deliver and maintain business-facing systems."
+          "I also supported data-related workflows, including importing and validating agricultural market records in SQL Server. Throughout the term, I worked within structured development and quality assurance processes, using project management and version control tools to track tasks, participate in code reviews, and coordinate releases. This provided valuable exposure to how technical teams collaborate to deliver and maintain business-facing systems.",
         ],
       },
       {
@@ -57,7 +57,7 @@ const WebDeveloperPage = () => (
           "Jira",
           "Bitbucket",
           "Confluence",
-          "Excel"
+          "Excel",
         ],
       },
       {
@@ -68,25 +68,22 @@ const WebDeveloperPage = () => (
           <ul key="accomplishments" className="list-disc space-y-3 pl-5">
             <li>
               <strong>Translated business requirements into application features:</strong>{" "}
-              Implemented interactive data grids using KendoReact to support
-              territory-based product allocation and inventory management for
-              BASF Agricultural Solutions.
+              Implemented interactive data grids using KendoReact to support territory-based product
+              allocation and inventory management for BASF Agricultural Solutions.
             </li>
             <li>
-              <strong>Modernized application workflows and reporting:</strong>{" "}
-              Contributed to migrating legacy IBM Notes and jQuery modules into
-              React, reducing redundant code, and built an API-based PDF export
-              workflow to automate sales summary reporting for retail account
-              managers.
+              <strong>Modernized application workflows and reporting:</strong> Contributed to
+              migrating legacy IBM Notes and jQuery modules into React, reducing redundant code, and
+              built an API-based PDF export workflow to automate sales summary reporting for retail
+              account managers.
             </li>
             <li>
-              <strong>Supported data accuracy and structured delivery:</strong>{" "}
-              Imported and validated 300+ agricultural market records in SQL
-              Server using Excel-generated scripts, while contributing to task
-              tracking, code reviews, and release coordination through Jira
-              and Bitbucket.
+              <strong>Supported data accuracy and structured delivery:</strong> Imported and
+              validated 300+ agricultural market records in SQL Server using Excel-generated
+              scripts, while contributing to task tracking, code reviews, and release coordination
+              through Jira and Bitbucket.
             </li>
-          </ul>
+          </ul>,
         ],
       },
       {
@@ -95,7 +92,7 @@ const WebDeveloperPage = () => (
         title: "What I learned",
         content: [
           "This experience reinforced the importance of understanding the broader system before attempting to solve individual problems. Working with unfamiliar application modules taught me to investigate how different components interacted, trace issues to their root causes, and document my findings. I became more comfortable approaching unfamiliar tasks independently while recognizing when clarification from teammates was necessary.",
-          "I also developed a greater appreciation for the communication and quality assurance processes behind enterprise software delivery. Clear progress updates, thorough reviews, and structured release practices helped ensure that changes aligned with requirements and remained reliable for end users. Outside of my project work, completing a financial literacy course strengthened my understanding of concepts such as credit, insurance, and employee benefits, giving me a broader perspective on the financial considerations involved in professional decision-making."
+          "I also developed a greater appreciation for the communication and quality assurance processes behind enterprise software delivery. Clear progress updates, thorough reviews, and structured release practices helped ensure that changes aligned with requirements and remained reliable for end users. Outside of my project work, completing a financial literacy course strengthened my understanding of concepts such as credit, insurance, and employee benefits, giving me a broader perspective on the financial considerations involved in professional decision-making.",
         ],
       },
     ]}
@@ -103,8 +100,7 @@ const WebDeveloperPage = () => (
     acknowledgments={[
       "I would like to sincerely thank my supervisor, Nicholas Paul, for his mentorship and guidance throughout the term. From his example, I learned what it truly means to be an effective and supportive manager in a professional environment.",
       "I am also grateful to all my co-op peers, especially Meem Zulkernine, Chahana Reddy, and Tong Chanprakaisi, whose kindness and insight and made this experience both rewarding and memorable.",
-      "Thank you Kenna, for another impactful work term!"
-
+      "Thank you Kenna, for another impactful work term!",
     ]}
   />
 );
