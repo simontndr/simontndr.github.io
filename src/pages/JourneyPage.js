@@ -20,9 +20,9 @@ const JourneyPage = () => {
   const softwareEngineeringIntern = {
     jobTitle: "Process Risk COE Intern",
     company: "RBC",
-    startDate: "INCOMING",
-    endDate: "W27",
-    description: "Joining RBC's Process Risk Centre of Excellence to support process risk management, strengthen internal controls, and improve operational resilience.",
+    startDate: "Jan 2027",
+    endDate: "Present",
+    description: "Supporting process risk management, strengthening internal controls, and improving operational resilience.",
     photoUrl: Brick,
     Quote:
       "Building the first line of defence, brick by brick!",
@@ -34,7 +34,7 @@ const JourneyPage = () => {
     company: "BGIS",
     startDate: "May 2026",
     endDate: "Aug 2026",
-    description: "Supported lease administration for National Bank's corporate real estate portfolio, focusing on data validation, reporting, and workflow improvements. Leveraged Excel and Power Query to streamline data management and support accurate, timely business decisions.",
+    description: "Supported lease administration for National Bank's corporate real estate portfolio, focusing on data validation, reporting, and workflow improvements. Developed a tax bill tracking system that significantly improved team payment processing time.",
     photoUrl: Hirono,
     Quote: "Working with data requires a sharp attention to detail. It's almost like you need a magnifying glass!",
     reportUrl: "/leaseAnalyst#leaseAnalystTop"
@@ -45,7 +45,7 @@ const JourneyPage = () => {
     company: "University of Guelph",
     startDate: "May 2025",
     endDate: "Apr 2026",
-    description:"Contributed to the design of an AI-enabled livestreaming platform, exploring ways to improve accessibility for global K-pop communities. Conducted focus groups and supported requirements gathering to translate user feedback into platform improvements.",
+    description:"Developed an AI-powered livestreaming platform used to facilitate research on improving accessibility and communication for digital communities. Conducted focus groups and supported requirements gathering to translate user feedback into product improvements.",
     photoUrl: PhotoCard,
     Quote: "Being a research assistant was like trading K-pop photo cards — you're constantly exchanging ideas, hoping to find the rare ones worth holding onto.",
     reportUrl: "/researchAssistant#researchTop"
@@ -56,9 +56,9 @@ const JourneyPage = () => {
   company: "Kenna",
   startDate: "Sep 2025",
   endDate: "Dec 2025",
-  description:"Developed ERP features for BASF Agricultural Solutions, translating evolving business requirements into functional tools for supply chain partners. Collaborated with account managers and QA teams to create reliable business workflows.",
+  description:"Developed ERP features for BASF Agricultural Solutions, translating evolving business requirements into functional tools for supply chain partners. Collaborated with account managers and QA teams to ensure adherence with organizational standards.",
   photoUrl: Duck,
-    Quote: "When developing software, sometimes explaining the problem out loud is all it takes to find the solution.",
+  Quote: "When developing software, sometimes explaining the problem out loud is all it takes to find the solution.",
   reportUrl: "/webDeveloper#webDevTop"
   };
 
@@ -67,7 +67,7 @@ const JourneyPage = () => {
     company: "University of Guelph",
     startDate: "Jan 2025",
     endDate: "Apr 2025",
-    description: "Oversaw students in their Agile Python data analysis projects, supporting sprint planning, progress tracking, and iterative development. Provided feedback on deliverables and helped teams navigate technical challenges while maintaining alignment with course objectives.",
+    description: "Oversaw students’ agile python data analysis projects. Guided sprint planning, deliverable tracking, and standups. Provided constructive feedback in office hours and troubleshooted technical challenges in coding labs.",
     photoUrl: Sheep,
     Quote: "As a teaching assistant, I wanted to be like a stuffed animal — there for unyielding support and reliability.",
     reportUrl: ""
@@ -78,7 +78,7 @@ const JourneyPage = () => {
     company: "University of Guelph",
     startDate: "Aug 2024",
     endDate: "Dec 2026",
-    description: "Supported a first-year residence community through proactive risk management and student engagement. Conducted building inspections, identified emerging community trends, and planned programming to address resident needs while fostering an inclusive environment.",
+    description: "Supported student housing communities through proactive risk management and relationship building. Conducted building inspections, identified emerging behaviour trends, and planned programming to foster an inclusive environment.",
     photoUrl: House,
     Quote: "Building a community is a lot like decorating a dollhouse — you always make sure there’s space for everyone.",
     reportUrl: ""
@@ -105,11 +105,14 @@ const JourneyPage = () => {
         <h1 className="text-2xl md:text-3xl font-bold text-midnight font-syncopate uppercase mb-10">Overview</h1>
         <div className="text-midnight font-manrope text-left mb-[140px]">
           <p className="mb-6">
-            Working across different industries has shaped how I approach problems, collaborate with others, and understand how organizations operate.
-            Throughout my experiences, one common thread has emerged: data is the foundation of any successful organization. By combining my background in business, technology, and statistics, I've found success in using data to understand existing processes, identify opportunities for improvement, and support better-informed decisions.
+            Over the past few years, I’ve worked with various teams: each belonging to a different industry, 
+            with its own goals and unique challenges. From real estate operations to financial services, the projects I’ve contributed to have been large in scope. However, to me, one common thread has emerged: effective decision-making is the difference between achieving your deliverables, or not.
+          </p>
+          <p className="mb-6">
+            This epiphany has been the driving force behind my career direction. Using my background in software engineering, business, and statistics, I've found success in using data to improve  existing processes and empower decision-makers.
           </p>
           <p>
-            Although my journey is just getting started, I'm already grateful for the mentors and colleagues who have guided me along thus far. I'm looking forward to taking on new challenges, building my skills, and finding new ways to make an impact.
+            Although my journey is just getting started, I'm already grateful for the mentors and colleagues who have guided me along thus far. I'm always looking for new challenges, ways to develop my skillset, and opportunities to make an impact.
           </p>
 
         </div>
