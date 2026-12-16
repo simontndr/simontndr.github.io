@@ -34,7 +34,6 @@ const WebDeveloperPage = () => (
         content: [
           "Founded in 1985 as AppliCan Marketing and rebranded in 2002, Kenna is a technology company specializing in customer engagement, CRM, and data-driven marketing solutions. Over the years, the company has evolved alongside CRM technologies, helping organizations navigate digital transformation.",
           "Kenna has worked with globally recognized clients, including Sonos, Mercedes-Benz, and Coca-Cola. Its work brings together enterprise application development, analytics, and customer engagement, with an emphasis on usability, scalability, and reliability.",
-          "During my work term, I supported the CRM account with BASF Agricultural Solutions, working in a collaborative environment where developers and account managers worked together to align application functionality with client requirements."
         ],
       },
       {

@@ -33,8 +33,8 @@ const LeaseAnalystPage = () => (
         title: "About BGIS",
         tagline: "Enabling Innovation.",
         content: [
-          "BGIS is a global provider of integrated facilities management and real estate services, supporting organizations across multiple industries. Its services span facilities management, asset management, project delivery, sustainability, and real estate operations.",
-          "During my work term, I supported the Lease Administration team managing property and lease information for the National Bank account. Accurate property data was essential to supporting billing, reporting, and day-to-day client operations."
+          "BGIS is a global provider of integrated facilities management and real estate services, with a history dating back to 1992. The company was originally established in Canada as a joint venture between Brookfield and Johnson Controls. In 2015, the organization was rebranded as Brookfield Global Integrated Solutions under Brookfield Asset Management, reflecting its expansion and growing range of integrated real estate and facilities services. In 2019, Brookfield Asset Management sold its interest in the company, and the organization subsequently adopted the name BGIS.",
+          "Today, BGIS continues to support clients across a variety of industries, helping organizations manage their real estate assets, improve operational efficiency, and create value through data-driven and technology-enabled solutions."
         ],
       },
       {
