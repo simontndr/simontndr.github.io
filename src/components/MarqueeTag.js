@@ -3,7 +3,7 @@ import Marquee from "react-fast-marquee";
 import marqueeStar from "../assets/marqueeStar.svg";
 
 // Single source of truth for the marquee copy (easy to translate later).
-const WORDS = ["Motivated", "Strategic", "Collaborative", "Problem-Solver", "Design-Thinker"];
+const WORDS = ["Analytical", "Strategic", "Collaborative", "Problem-Solver", "Design-Thinker"];
 
 // The word list is repeated so the scrolling strip always fills the width.
 // Only the first pass is exposed to assistive tech; the rest are decorative.
